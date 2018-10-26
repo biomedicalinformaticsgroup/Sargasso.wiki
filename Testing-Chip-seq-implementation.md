@@ -1,28 +1,31 @@
-# Testing data (single species data)
-1. [Mouse samples](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE60241)
- - GSM1468703 (SRR1539524)
-```bash 
-wget -q ftp://ftp-trace.ncbi.nih.gov/sra/sra-instant/reads/ByRun/sra/SRR/SRR153/SRR1539524/SRR1539524.sra
-fastq-dump --split-3 SRR1539524.sra 
-``` 
- - GSM1468704 (SRR1539525)
-```bash 
-wget -q ftp://ftp-trace.ncbi.nih.gov/sra/sra-instant/reads/ByRun/sra/SRR/SRR153/SRR1539525/SRR1539525.sra
-fastq-dump --split-3 SRR1539525.sra
-```
+# Testing data (single species data) 
+- https://www.ncbi.nlm.nih.gov/gds/?term=brain+chip-seq
+- https://www.ncbi.nlm.nih.gov/sra/?term=ChIP-Seq+PAIRED
 
 
-2. [Human samples](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE94804)
- - GSM2483406 (SRR5247732)
+
+## [Mouse samples](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE60241)
+### SE reads
+ - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE60241
+ - SRR1539524
+ - SRR1539525
+
+### PE reads
+ - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE101947
+ - SRR5874934
+ - SRR5874939
+
+## [Human samples](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE94804)
+
+### SE
+ - https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE94804
+ - SRR5247732
+ - SRR5247733
 ```bash 
-wget -q ftp://ftp-trace.ncbi.nih.gov/sra/sra-instant/reads/ByRun/sra/SRR/SRR524/SRR5247732/SRR5247732.sra &
-fastq-dump --split-3 SRR5247732.sra 
-``` 
- - GSM2483407 (SRR5247733)
-```bash 
-wget -q ftp://ftp-trace.ncbi.nih.gov/sra/sra-instant/reads/ByRun/sra/SRR/SRR524/SRR5247733/SRR5247733.sra &
-fastq-dump --split-3 SRR5247733.sra
-```
+
+### PE
+ - SRR8069507
+ - ERR2228098
 
 
 # Result
