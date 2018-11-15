@@ -97,5 +97,152 @@ se | permissive | mouse_2 | mouse | 99.00% | 41.40
 
 </details>
 
+<details><summary>detail misassign reads</summary>
 
+```bash
 
+bash -c grep "assigned" ./se_conservative_mis_mouse_2.log | sort | uniq -c
+    459 assigned due to only one filter exist!
+     16 assigned due to primart hit CIGAR!
+    261 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_permissive_mis_mouse_1.log | sort | uniq -c
+   1840 assigned due to number of multimap!
+   2455 assigned due to only one filter exist!
+    106 assigned due to primart hit CIGAR!
+bash -c grep "assigned" ./pe_conservative_mis_human_2.log | sort | uniq -c
+      4 assigned Ambigous!
+      1 assigned due to primart hit CIGAR!
+     17 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_recall_mis_mouse_1.log | sort | uniq -c
+    255 assigned due to number of multimap!
+   1543 assigned due to only one filter exist!
+    218 assigned due to primart hit CIGAR!
+   2559 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_conservative_mis_human_2.log | sort | uniq -c
+      1 assigned Ambigous!
+      7 assigned due to only one filter exist!
+      4 assigned due to primart hit CIGAR!
+     93 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_permissive_mis_mouse_2.log | sort | uniq -c
+    269 assigned due to number of multimap!
+    580 assigned due to only one filter exist!
+    154 assigned due to primart hit CIGAR!
+    378 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_recall_mis_human_2.log | sort | uniq -c
+  15462 assigned due to number of multimap!
+    577 assigned due to only one filter exist!
+     58 assigned due to primart hit CIGAR!
+    352 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_conservative_mis_mouse_2.log | sort | uniq -c
+bash -c grep "assigned" ./se_recall_mis_mouse_1.log | sort | uniq -c
+   1840 assigned due to number of multimap!
+   2433 assigned due to only one filter exist!
+    106 assigned due to primart hit CIGAR!
+bash -c grep "assigned" ./se_best_mis_human_1.log | sort | uniq -c
+   2210 assigned due to number of multimap!
+   3572 assigned due to only one filter exist!
+    161 assigned due to primart hit CIGAR!
+   1958 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_permissive_mis_human_1.log | sort | uniq -c
+   2210 assigned due to number of multimap!
+   4274 assigned due to only one filter exist!
+    161 assigned due to primart hit CIGAR!
+   1958 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_best_mis_human_2.log | sort | uniq -c
+  15462 assigned due to number of multimap!
+    568 assigned due to only one filter exist!
+     58 assigned due to primart hit CIGAR!
+    352 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_permissive_mis_human_1.log | sort | uniq -c
+   3986 assigned due to number of multimap!
+    507 assigned due to only one filter exist!
+     50 assigned due to primart hit CIGAR!
+    327 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_conservative_mis_mouse_1.log | sort | uniq -c
+      1 assigned due to only one filter exist!
+      1 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_best_mis_human_1.log | sort | uniq -c
+   1910 assigned due to number of multimap!
+    240 assigned due to only one filter exist!
+     27 assigned due to primart hit CIGAR!
+    147 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_recall_mis_human_2.log | sort | uniq -c
+   1356 assigned due to number of multimap!
+    326 assigned due to only one filter exist!
+     22 assigned due to primart hit CIGAR!
+    148 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_recall_mis_human_1.log | sort | uniq -c
+   3383 assigned due to number of multimap!
+    429 assigned due to only one filter exist!
+     41 assigned due to primart hit CIGAR!
+    273 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_best_mis_human_2.log | sort | uniq -c
+   1356 assigned due to number of multimap!
+    316 assigned due to only one filter exist!
+     22 assigned due to primart hit CIGAR!
+    148 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_recall_mis_human_1.log | sort | uniq -c
+   2210 assigned due to number of multimap!
+   4108 assigned due to only one filter exist!
+    161 assigned due to primart hit CIGAR!
+   1958 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_permissive_mis_mouse_2.log | sort | uniq -c
+   9007 assigned due to number of multimap!
+ 189246 assigned due to only one filter exist!
+    378 assigned due to primart hit CIGAR!
+   2465 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_conservative_mis_mouse_1.log | sort | uniq -c
+     62 assigned due to only one filter exist!
+      3 assigned due to primart hit CIGAR!
+bash -c grep "assigned" ./se_best_mis_mouse_1.log | sort | uniq -c
+   1840 assigned due to number of multimap!
+   2405 assigned due to only one filter exist!
+    106 assigned due to primart hit CIGAR!
+bash -c grep "assigned" ./pe_recall_mis_mouse_2.log | sort | uniq -c
+    250 assigned due to number of multimap!
+    547 assigned due to only one filter exist!
+    143 assigned due to primart hit CIGAR!
+    354 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_permissive_mis_mouse_1.log | sort | uniq -c
+    255 assigned due to number of multimap!
+   1543 assigned due to only one filter exist!
+    218 assigned due to primart hit CIGAR!
+   2559 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_recall_mis_mouse_2.log | sort | uniq -c
+   9007 assigned due to number of multimap!
+ 188875 assigned due to only one filter exist!
+    378 assigned due to primart hit CIGAR!
+   2465 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_conservative_mis_human_1.log | sort | uniq -c
+      1 assigned Ambigous!
+    277 assigned due to only one filter exist!
+     14 assigned due to primart hit CIGAR!
+    179 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_conservative_mis_human_1.log | sort | uniq -c
+bash -c grep "assigned" ./pe_best_mis_mouse_1.log | sort | uniq -c
+    255 assigned due to number of multimap!
+   1525 assigned due to only one filter exist!
+    218 assigned due to primart hit CIGAR!
+   2559 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_best_mis_mouse_2.log | sort | uniq -c
+   9007 assigned due to number of multimap!
+ 187276 assigned due to only one filter exist!
+    378 assigned due to primart hit CIGAR!
+   2465 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_permissive_mis_human_2.log | sort | uniq -c
+   1356 assigned due to number of multimap!
+    327 assigned due to only one filter exist!
+     22 assigned due to primart hit CIGAR!
+    148 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./pe_best_mis_mouse_2.log | sort | uniq -c
+    187 assigned due to number of multimap!
+    421 assigned due to only one filter exist!
+    116 assigned due to primart hit CIGAR!
+    281 assigned due to primary hit min_mismatches!
+bash -c grep "assigned" ./se_permissive_mis_human_2.log | sort | uniq -c
+  15462 assigned due to number of multimap!
+    605 assigned due to only one filter exist!
+     58 assigned due to primart hit CIGAR!
+    352 assigned due to primary hit min_mismatches!
+
+```
