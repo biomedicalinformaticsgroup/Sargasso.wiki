@@ -28,7 +28,8 @@ fastq-dump --split-3 SRR8060720
 
 <details><summary>multiqc table</summary>
 
-[multiqc_report](https://raw.githubusercontent.com/sidbdri/meta_data/68a3f3656ea2c7273af93407da025eaece36a6ce/multiqc_reports/sargasso_chipseq_multimap/chip_seq_with_multimap_check.html?token=ADP-jkT78M9RN2zUCFST3FjHNv7tV9QEks5b-AjNwA%3D%3D)
+[multiqc_report_chipseq](https://raw.githubusercontent.com/sidbdri/meta_data/68a3f3656ea2c7273af93407da025eaece36a6ce/multiqc_reports/sargasso_chipseq_multimap/chip_seq_with_multimap_check.html?token=ADP-jkT78M9RN2zUCFST3FjHNv7tV9QEks5b-AjNwA%3D%3D)
+
 
 
 type | strategy | sample | species | % Assigned | M Assigned
@@ -162,6 +163,8 @@ se | recall_without_multimap | mouse_2 | mouse | 90.80% | 37.90
 se | permissive | mouse_2 | mouse | 99.00% | 41.40
 se | permissive_without_multimap | mouse_2 | mouse | 98.70% | 41.20
 
+
+[multiqc_report_rna](https://raw.githubusercontent.com/sidbdri/meta_data/master/multiqc_reports/sargasso_rnaseq_multimap/multiqc_report_with_without_multimap.html?token=ADP-jktOK479FMNbB1ZyXKnkiTgLEvHnks5b_8eBwA%3D%3D)
 
 </details>
 
