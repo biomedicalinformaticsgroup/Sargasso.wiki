@@ -13,11 +13,17 @@
   - **Degradation of DNA during bisulfite treatment** A major challenge in bisulfite sequencing is the degradation of DNA that takes place concurrently with the conversion. The conditions necessary for complete conversion, such as long incubation times, elevated temperature, and high bisulfite concentration, can lead to the degradation of about 90% of the incubated DNA. Given that the starting amount of DNA is often limited, such extensive degradation can be problematic. 
 
 ### Mapping
-SOAP, BOWTIE2, BWA, LAST, GEM, BSMAP, BS-Seeker2, VAliBS
+LAST, GEM, BSMAP
+VAliBS, BS-Seeker2, BOWTIE2, SOAP, BWA, 
+VAliBS
 
+---
 
 [Bismark](https://www.bioinformatics.babraham.ac.uk/projects/bismark/Bismark_User_Guide.pdf)
 [Bisulfite-converted duplexes for the strand-specific detection and quantification of rare mutations](https://www.pnas.org/content/114/18/4733)
+
+- 2011 first published, latest doc is 2016. 
+- This is a perl program using bowtie2
 
 ![image](https://user-images.githubusercontent.com/3407502/55551528-f381c600-56d2-11e9-8dde-c3e0073f85a5.png)
 ![image](https://user-images.githubusercontent.com/3407502/55552171-90912e80-56d4-11e9-9168-5160e5b98d1c.png)
@@ -25,6 +31,7 @@ SOAP, BOWTIE2, BWA, LAST, GEM, BSMAP, BS-Seeker2, VAliBS
 ---
 
 [VAliBS: a visual aligner for bisulfite sequences](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5657078/)
+- 2017 This is a C GUI program
 - in order to obtain methylation information, the DNA was dissolved into two single strands, where the underlined letter C marked the methylated cytosine. After bisulfite treated, non-methylated cytosine (C) will convert into uracil (U). Then PCR makes U converted into thymine (T), at the same time a double strand is synthesized based on each single strand (as shown in step 2 of Fig. 1). Different from normal mapping, the bisulfite mapping allows T to match C and A to match G in the reference. By comparing un-bisulfite-treated to bisulfite-treated sequences, we can identify where cytosine is methylated.
 ![image](https://user-images.githubusercontent.com/3407502/55558689-8119e180-56e4-11e9-8771-3ea2663c5795.png)
 
@@ -33,7 +40,10 @@ SOAP, BOWTIE2, BWA, LAST, GEM, BSMAP, BS-Seeker2, VAliBS
 ![image](https://user-images.githubusercontent.com/3407502/55559794-e2db4b00-56e6-11e9-9c94-82a16f710054.png)
 ![image](https://user-images.githubusercontent.com/3407502/55560517-49149d80-56e8-11e9-88e3-e41d380b51e8.png)
 
-
+--- 
+2013
+[BS-Seeker2: a versatile aligning pipeline for bisulfite sequencing data](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-14-774)
+- 
 
 
 ### Ref
