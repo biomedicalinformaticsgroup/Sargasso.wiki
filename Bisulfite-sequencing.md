@@ -13,12 +13,25 @@
   - **Degradation of DNA during bisulfite treatment** A major challenge in bisulfite sequencing is the degradation of DNA that takes place concurrently with the conversion. The conditions necessary for complete conversion, such as long incubation times, elevated temperature, and high bisulfite concentration, can lead to the degradation of about 90% of the incubated DNA. Given that the starting amount of DNA is often limited, such extensive degradation can be problematic. 
 
 ### Mapping
-SOAP, BOWTIE2, BWA, LAST, GEM
+SOAP, BOWTIE2, BWA, LAST, GEM, BSMAP, BS-Seeker2, VAliBS
 
 
 [Bismark](https://www.bioinformatics.babraham.ac.uk/projects/bismark/Bismark_User_Guide.pdf)
+[Bisulfite-converted duplexes for the strand-specific detection and quantification of rare mutations](https://www.pnas.org/content/114/18/4733)
 
+![image](https://user-images.githubusercontent.com/3407502/55551528-f381c600-56d2-11e9-8dde-c3e0073f85a5.png)
+![image](https://user-images.githubusercontent.com/3407502/55552171-90912e80-56d4-11e9-9168-5160e5b98d1c.png)
 
+---
+
+[VAliBS: a visual aligner for bisulfite sequences](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5657078/)
+- in order to obtain methylation information, the DNA was dissolved into two single strands, where the underlined letter C marked the methylated cytosine. After bisulfite treated, non-methylated cytosine (C) will convert into uracil (U). Then PCR makes U converted into thymine (T), at the same time a double strand is synthesized based on each single strand (as shown in step 2 of Fig. 1). Different from normal mapping, the bisulfite mapping allows T to match C and A to match G in the reference. By comparing un-bisulfite-treated to bisulfite-treated sequences, we can identify where cytosine is methylated.
+![image](https://user-images.githubusercontent.com/3407502/55558689-8119e180-56e4-11e9-8771-3ea2663c5795.png)
+
+- The existing mapping tools for bisulfite-treated sequences can be categorized into two groups: wild-card aligners and three-letter aligners. The common character of wild-card aligners is to replace cytosines in the sequenced reads with wild-card Y nucleotides to allow bisulfite mismatches.
+- On the other hand, three-letter aligners, convert C to T in both sequenced reads and genome reference prior to performing the reads mapping by using modified conventional aligners. Three-letter strategy makes it easier to reuse non-bisulfite aligner as an internal module, with these non-bisulfite aligners improved, it is convenient to replace the internal module.
+![image](https://user-images.githubusercontent.com/3407502/55559794-e2db4b00-56e6-11e9-9c94-82a16f710054.png)
+![image](https://user-images.githubusercontent.com/3407502/55560517-49149d80-56e8-11e9-88e3-e41d380b51e8.png)
 
 
 
