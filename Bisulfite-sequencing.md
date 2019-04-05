@@ -13,9 +13,7 @@
   - **Degradation of DNA during bisulfite treatment** A major challenge in bisulfite sequencing is the degradation of DNA that takes place concurrently with the conversion. The conditions necessary for complete conversion, such as long incubation times, elevated temperature, and high bisulfite concentration, can lead to the degradation of about 90% of the incubated DNA. Given that the starting amount of DNA is often limited, such extensive degradation can be problematic. 
 
 ### Mapping
-LAST, GEM, BSMAP
-VAliBS, BS-Seeker2, BOWTIE2, SOAP, BWA, 
-VAliBS
+GEM(7), BSMAP(488) VAliBS(1), BS-Seeker2(155) BISMARK(1363)
 
 ---
 
