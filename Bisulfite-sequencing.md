@@ -63,9 +63,12 @@ GEM(7), BSMAP(488) VAliBS(1), BS-Seeker2(155) BISMARK(1363)
 - Bismark toolkit which deploys three-letter mapping algorithm and uses Bowtie as an internal aligner.
 
 
+---
+### Checking bsmap
+
 
 ---
-
+### Checking bismark
 We decided to try the bismark program. It is one of the most cited tools for bisulfite sequencing analysis, and it is still actively being maintained. 
 
 - It turns out the Bismark only include unique mapping due to [this](http://seqanswers.com/forums/showthread.php?t=25298) reason. This seems to be a bit problematic because Sargasso uses multi-map during its separation decesion making. 
