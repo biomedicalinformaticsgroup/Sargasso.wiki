@@ -62,3 +62,24 @@ GEM(7), BSMAP(488) VAliBS(1), BS-Seeker2(155) BISMARK(1363)
 [Optimized Workflow for Bisulfite Sequencing Data Analysis](https://www.sevenbridges.com/optimized-workflow-for-bisulfite-sequencing-data-analysis/)
 - Bismark toolkit which deploys three-letter mapping algorithm and uses Bowtie as an internal aligner.
 
+
+
+---
+
+We decided to try the bismark program. It is one of the most cited tools for bisulfite sequencing analysis, and it is still actively being maintained. 
+
+- It turns out the Bismark only include unique mapping due to [this](http://seqanswers.com/forums/showthread.php?t=25298) reason. This seems to be a bit problematic because Sargasso uses multi-map during its separation decesion making. 
+
+
+---
+
+We can try implement the mapping ourself. 
+- bs_genome
+- bs_read
+- bowtie2
+- use read_id to map bs_read back to the origin read
+
+bismark_genome_preparation script from bismark creates two bowtie2 genome indexed, C->T and G->A. We need to write scripts to:
+1. convert original reads to bs_reads
+2. convert mapped bs_read back to original reads.
+
