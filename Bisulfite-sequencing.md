@@ -65,7 +65,20 @@ GEM(7), BSMAP(488) VAliBS(1), BS-Seeker2(155) BISMARK(1363)
 
 ---
 ### Checking bsmap
+- [paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-232)
+  - In the mammalian genome, although ~19% of the bases are Cs and another 19% are Gs, only ~1.8% of dinucleotides are CpG dinucleotides. 
+  - As a result, we expect the overall C content of bisulfite reads to be reduced by ~50%.
+  - We used the general premise that all the C positions in the genome, where the asymmetric C/T transition can occur, are already known and can be used to guide the mapping of bisulfite reads. BSMAP masks Ts in the bisulfite reads as Cs (i.e., reverse bisulfite conversion) only at C positions in the original reference while keeping all other Ts in the bisulfite reads unchanged. BSMAP then maps the masked BS read directly to the reference. The asymmetric C/T conversion is achieved through position-specific bitwise masking of the bisulfite reads; 
+  - if REF is C, T/C in reads does not count as a mismatch. 
+![image](https://user-images.githubusercontent.com/3407502/55892340-1702b000-5bae-11e9-9150-f92691a6a89c.png)
+  - **BSMAP can also report non-unique multiple hits with a user-defined maximum number of mismatches.**
+  - 
 
+---
+
+### checking 
+- [paper](https://arxiv.org/pdf/1401.1129.pdf)
+- [code](https://github.com/brentp/bwa-meth)
 
 ---
 ### Checking bismark
@@ -86,3 +99,7 @@ bismark_genome_preparation script from bismark creates two bowtie2 genome indexe
 1. convert original reads to bs_reads
 2. convert mapped bs_read back to original reads.
 
+
+---
+### questions:
+- bisulfite treatment reduces the sequence complexity, which makes the read more likely to map to multiple locations. How is this affect the separation? 
