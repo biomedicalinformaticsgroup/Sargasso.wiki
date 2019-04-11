@@ -74,6 +74,26 @@ GEM(7), BSMAP(488) VAliBS(1), BS-Seeker2(155) BISMARK(1363)
   - **BSMAP can also report non-unique multiple hits with a user-defined maximum number of mismatches.**
   - 
 
+```bash
+docker run -it --mount src=/srv,target=/srv,type=bind,readonly --name test_bsmap  sidb_base:1.4.0 bash
+cd /tmp
+wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bsmap/bsmap-2.74.tgz -O /tmp/bsmap.tar.gz
+
+tar -xf /tmp/bsmap.tar.gz
+ln -s /tmp/bsmap-2.74/bimap /usr/local/bin/
+cp /srv/data/genome/human/ensembl-95/human_primary_assembly.fa .
+
+cd /tmp/bsmap-2.74 
+sed -i '1 a #include<unistd.h>' param.cpp
+
+docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_pe_R1.fastq.gz test_bsmap:/tmp/
+docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_pe_R2.fastq.gz test_bsmap:/tmp/
+docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_se.fastq.gz test_bsmap:/tmp/
+
+bsmap -p 20 -a bisulfite_human_pe_R1.fastq.gz -b bisulfite_human_pe_R2.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 &
+bsmap -p 20 -a bisulfite_human_se.fastq.gz -d human_primary_assembly.fa -o se.sam > se.log 2>&1 &
+```
+
 ---
 
 ### checking 
