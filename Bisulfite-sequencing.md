@@ -93,6 +93,14 @@ docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_se.
 bsmap -p 20 -a bisulfite_human_pe_R1.fastq.gz -b bisulfite_human_pe_R2.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 &
 bsmap -p 20 -a bisulfite_human_se.fastq.gz -d human_primary_assembly.fa -o se.sam > se.log 2>&1 &
 ```
+### Checking BSMAPz
+[code](https://github.com/zyndagj/BSMAPz)
+```bash
+docker run -it --mount src=/srv,target=/srv,type=bind,readonly --name test_bsmapz  sidb_base:1.4.0 bash
+cd /tmp && git clone https://github.com/zyndagj/BSMAPz.git
+cd BSMAPz && make bsmapz
+
+```
 
 ---
 
