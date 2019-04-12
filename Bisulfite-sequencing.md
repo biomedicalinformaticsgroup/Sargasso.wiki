@@ -72,7 +72,6 @@ GEM(7), BSMAP(488) VAliBS(1), BS-Seeker2(155) BISMARK(1363)
   - if REF is C, T/C in reads does not count as a mismatch. 
 ![image](https://user-images.githubusercontent.com/3407502/55892340-1702b000-5bae-11e9-9150-f92691a6a89c.png)
   - **BSMAP can also report non-unique multiple hits with a user-defined maximum number of mismatches.**
-  - 
 
 ```bash
 docker run -it --mount src=/srv,target=/srv,type=bind,readonly --name test_bsmap  sidb_base:1.4.0 bash
@@ -95,6 +94,8 @@ docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_se.
 bsmap -p 20 -a bisulfite_human_pe_R1.fastq.gz -b bisulfite_human_pe_R2.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 &
 bsmap -p 20 -a bisulfite_human_se.fastq.gz -d human_primary_assembly.fa -o se.sam > se.log 2>&1 &
 ```
+- pair-end reads are not processed correctly. Got a <terminate called after throwing an instance of 'std::out_of_range'> error.
+
 ### Checking BSMAPz
 [code](https://github.com/zyndagj/BSMAPz)
 ```bash
@@ -103,6 +104,8 @@ cd /tmp && git clone https://github.com/zyndagj/BSMAPz.git
 cd BSMAPz && make bsmapz
 
 ```
+
+- works but all the read ids are removed in the output file
 
 ---
 
@@ -113,6 +116,27 @@ cd BSMAPz && make bsmapz
 ---
 ### Checking bismark
 We decided to try the bismark program. It is one of the most cited tools for bisulfite sequencing analysis, and it is still actively being maintained. 
+
+```bash
+docker run -it --mount src=/srv,target=/srv,type=bind,readonly --name test_bismark sidb_base:1.4.0 bash
+cd /tmp
+wget https://www.bioinformatics.babraham.ac.uk/projects/bismark/bismark_v0.21.0.tar.gz -O /tmp/bismark.tar.gz
+tar -xf /tmp/bismark.tar.gz -C /opt && rm /tmp/bismark.tar.gz
+ln -s /opt/bismark_v0.21.0/bismark /usr/local/bin/
+ln -s /opt/bismark_v0.21.0/bismark_genome_preparation /usr/local/bin/
+ln -s /opt/bismark_v0.21.0/bismark_methylation_extractor /usr/local/bin/
+cp /srv/data/genome/human/ensembl-95/human_primary_assembly.fa .
+wget https://www.bioinformatics.babraham.ac.uk/projects/bismark/test_data.fastq -O /tmp/test_data.fastq
+
+
+bismark_genome_preparation --bowtie2 --parallel 10 /tmp
+bismark --bowtie2 -p 4 /tmp test_data.fastq
+bismark_methylation_extractor -s --comprehensive test_data_bismark_bt2.sam
+
+bismark_genome_preparation --bowtie2 --parallel 10 BISULFITE_indices/
+
+
+```
 
 - It turns out the Bismark only include unique mapping due to [this](http://seqanswers.com/forums/showthread.php?t=25298) reason. This seems to be a bit problematic because Sargasso uses multi-map during its separation decesion making. 
 
