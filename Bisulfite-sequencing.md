@@ -86,6 +86,8 @@ cp /srv/data/genome/human/ensembl-95/human_primary_assembly.fa .
 cd /tmp/bsmap-2.74 
 sed -i '1 a #include<unistd.h>' param.cpp
 
+make bsmap
+
 docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_pe_R1.fastq.gz test_bsmap:/tmp/
 docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_pe_R2.fastq.gz test_bsmap:/tmp/
 docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_se.fastq.gz test_bsmap:/tmp/
