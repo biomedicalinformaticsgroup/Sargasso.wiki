@@ -79,22 +79,24 @@ cd /tmp
 wget https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/bsmap/bsmap-2.74.tgz -O /tmp/bsmap.tar.gz
 
 tar -xf /tmp/bsmap.tar.gz
-ln -s /tmp/bsmap-2.74/bimap /usr/local/bin/
 cp /srv/data/genome/human/ensembl-95/human_primary_assembly.fa .
 
 cd /tmp/bsmap-2.74 
 sed -i '1 a #include<unistd.h>' param.cpp
 
 make bsmap
+ln -s /tmp/bsmap-2.74/bsmap /usr/local/bin/
 
 docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_pe_R1.fastq.gz test_bsmap:/tmp/
 docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_pe_R2.fastq.gz test_bsmap:/tmp/
 docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_se.fastq.gz test_bsmap:/tmp/
 
-bsmap -p 20 -a bisulfite_human_pe_R1.fastq.gz -b bisulfite_human_pe_R2.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 &
-bsmap -p 20 -a bisulfite_human_se.fastq.gz -d human_primary_assembly.fa -o se.sam > se.log 2>&1 &
+bsmap -H -p 20 -a bisulfite_human_pe_R1_clean.fastq.gz -b bisulfite_human_pe_R1_clean.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 &
+bsmap -H -p 20 -a bisulfite_human_se_clean.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 
 ```
 - pair-end reads are not processed correctly. Got a <terminate called after throwing an instance of 'std::out_of_range'> error.
+- The read ids are truncated. Similar problem has been ask [here](http://seqanswers.com/forums/archive/index.php/t-18045.html) and [here](https://github.com/BenLangmead/bowtie2/issues/184)
+- **After removing the space from read_name, bsmap works!**
 
 ### Checking BSMAPz
 [code](https://github.com/zyndagj/BSMAPz)
@@ -105,13 +107,34 @@ cd BSMAPz && make bsmapz
 
 ```
 
-- works but all the read ids are removed in the output file
+- ~~works but all the read ids are removed in the output file.~~ see above
 
 ---
 
 ### checking 
 - [paper](https://arxiv.org/pdf/1401.1129.pdf)
 - [code](https://github.com/brentp/bwa-meth)
+
+---
+### Checking bsmooth
+- [paper](https://genomebiology.biomedcentral.com/articles/10.1186/gb-2012-13-10-r83)
+- [R code](https://bioconductor.org/packages/release/bioc/vignettes/bsseq/inst/doc/bsseq.html)
+- [BSmooth aligner suit](https://github.com/BenLangmead/bsmooth-align)
+  - The R code is post-aligner methylation measurements
+  - The aligner suit provides two modes, three-letter and wildcard. three-letter use bowtie2 while wildcard (following BSMAP, but does not support gapped alignment or paired-end alignment) use Merman. 
+  - A disadvantage is that it does not straightforwardly handle 'colorspace' reads from the SOLiD sequencing instrument. For this reason, BSmooth implements two alignment algorithms... 
+  - developed for SOLiD colorspace bisulfite reads
+
+```bash
+docker run -it --mount src=/srv,target=/srv,type=bind,readonly --name test_bsmooth sidb_base:1.4.0 bash
+cd /tmp
+git clone https://github.com/BenLangmead/bsmooth-align.git
+export BSMOOTH_HOME='/tmp/bsmooth-align'
+cp /srv/data/genome/human/ensembl-95/human_primary_assembly.fa .
+
+perl ./bsmooth-align/bin/bswc_bowtie2_index.pl --name=human_index human_primary_assembly.fa
+
+```
 
 ---
 ### Checking bismark
