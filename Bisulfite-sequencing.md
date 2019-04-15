@@ -1,3 +1,5 @@
+<details><summary>Bisulfite sequencing</summary>
+
 ### WHAT?
 - to determine which C in a DNA sequence is methylated
 - unmethylated C will be converted to U(Uracil), which will pair with A.    C -> U:A
@@ -63,7 +65,14 @@ GEM(7), BSMAP(488) VAliBS(1), BS-Seeker2(155) BISMARK(1363)
 - Bismark toolkit which deploys three-letter mapping algorithm and uses Bowtie as an internal aligner.
 
 
+</details>
+
+
 ---
+
+
+<details><summary> Tools </summary>
+
 ### Checking bsmap
 - [paper](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-10-232)
   - In the mammalian genome, although ~19% of the bases are Cs and another 19% are Gs, only ~1.8% of dinucleotides are CpG dinucleotides. 
@@ -177,6 +186,16 @@ bismark_genome_preparation script from bismark creates two bowtie2 genome indexe
 2. convert mapped bs_read back to original reads.
 
 
+</details>
+
+
+
 ---
 ### questions:
 - bisulfite treatment reduces the sequence complexity, which makes the read more likely to map to multiple locations. How is this affect the separation? 
+
+### todos:
+- check bowtie2 default behaviour RE multimap (-a -k)
+- find out why PE alignment rate is so low in bsmap , check --unmapped reads
+- go ahead with bismark in Sargasso for a test case
+- go ahead with bsmap in Sargasso for a test case
