@@ -100,7 +100,7 @@ docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_pe_
 docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_pe_R2.fastq.gz test_bsmap:/tmp/
 docker cp /home/xinhe/Projects/Sargasso/tests/data/raw_reads/bisulfite_human_se.fastq.gz test_bsmap:/tmp/
 
-bsmap -H -p 20 -a bisulfite_human_pe_R1_clean.fastq.gz -b bisulfite_human_pe_R1_clean.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 &
+bsmap -H -p 20 -a bisulfite_human_pe_R1_clean.fastq.gz -b bisulfite_human_pe_R2_clean.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 &
 bsmap -H -p 20 -a bisulfite_human_se_clean.fastq.gz -d human_primary_assembly.fa -o pe.sam > pe.log 2>&1 
 ```
 - pair-end reads are not processed correctly. Got a <terminate called after throwing an instance of 'std::out_of_range'> error.
@@ -162,6 +162,7 @@ wget https://www.bioinformatics.babraham.ac.uk/projects/bismark/test_data.fastq 
 
 
 bismark_genome_preparation --bowtie2 --parallel 10 /tmp
+# cp -R /srv/data/genome/human/ensembl-95/Bisulfite_Genome .
 bismark --bowtie2 -p 4 /tmp test_data.fastq
 bismark_methylation_extractor -s --comprehensive test_data_bismark_bt2.sam
 
@@ -195,7 +196,260 @@ bismark_genome_preparation script from bismark creates two bowtie2 genome indexe
 - bisulfite treatment reduces the sequence complexity, which makes the read more likely to map to multiple locations. How is this affect the separation? 
 
 ### todos:
-- check bowtie2 default behaviour RE multimap (-a -k)
+<details><summary>check bowtie2 default behaviour RE multimap (-a -k)</summary>
+
+**Conclusion: bowtie2 is doing as documented**
+
+```bash
+nohup bowtie2 -no-discordant --no-mixed --no-head --no-unal -1 /tmp/bisulfite_human_pe_R1_clean.fastq -2 /tmp/bisulfite_human_pe_R2_clean.fastq -x bt2index -p 10 -S bowtiw2_pe_default.sam &
+
+#5000 reads; of these:
+#  5000 (100.00%) were paired; of these:
+#    4980 (99.60%) aligned concordantly 0 times
+#    16 (0.32%) aligned concordantly exactly 1 time
+#    4 (0.08%) aligned concordantly >1 times
+#0.40% overall alignment rate
+
+# when examing the sam output file, I noticed that the 20 (16+4) pairs only appear twich(once per read) in the sam file. 
+# This indicates that bowtie2 is only reporting one alignment, not all. This is the correct behaviour 
+# described in bowtie2 documentation. 
+peek_file bowtiw2_pe_default.sam 9999 | cut -f 1 | sort| uniq -c
+#      2 SRR7461526.1104-1104-length=150
+#      2 SRR7461526.1189-1189-length=150
+#      2 SRR7461526.1411-1411-length=150
+#      2 SRR7461526.1630-1630-length=150
+#      2 SRR7461526.1781-1781-length=150
+#      2 SRR7461526.2169-2169-length=150
+#      2 SRR7461526.2175-2175-length=150
+#      2 SRR7461526.2180-2180-length=150
+#      2 SRR7461526.2406-2406-length=150
+#      2 SRR7461526.3033-3033-length=150
+#      2 SRR7461526.3087-3087-length=150
+#      2 SRR7461526.3160-3160-length=150
+#      2 SRR7461526.3447-3447-length=150
+#      2 SRR7461526.3862-3862-length=150
+#      2 SRR7461526.4111-4111-length=150
+#      2 SRR7461526.4211-4211-length=150
+#      2 SRR7461526.4495-4495-length=150
+#      2 SRR7461526.4997-4997-length=150
+#      2 SRR7461526.786-786-length=150
+#      2 SRR7461526.876-876-length=150
+
+
+# I go on to run the alignment with -k.
+nohup bowtie2 -k 10 --no-discordant --no-mixed --no-head --no-unal -1 /tmp/bisulfite_human_pe_R1_clean.fastq -2 /tmp/bisulfite_human_pe_R2_clean.fastq -x bt2index -p 10 -S bowtiw2_pe_k10.sam &
+
+#5000 reads; of these:
+#  5000 (100.00%) were paired; of these:
+#    4976 (99.52%) aligned concordantly 0 times
+#    16 (0.32%) aligned concordantly exactly 1 time
+#    8 (0.16%) aligned concordantly >1 times
+#0.48% overall alignment rate
+
+# we found 24 aligned read pairs, which is 4 pairs more than without -k option!?
+peek_file bowtiw2_pe_default.sam 9999 | cut -f 1 | sort| uniq -c
+#      2 SRR7461526.1104-1104-length=150
+#      2 SRR7461526.1189-1189-length=150
+#      2 SRR7461526.1411-1411-length=150
+#      2 SRR7461526.1630-1630-length=150
+#      2 SRR7461526.1781-1781-length=150
+#      2 SRR7461526.2169-2169-length=150
+#     20 SRR7461526.2175-2175-length=150
+#      2 SRR7461526.2180-2180-length=150
+#      4 SRR7461526.2406-2406-length=150
+#     20 SRR7461526.2821-2821-length=150
+#     20 SRR7461526.2933-2933-length=150
+#      4 SRR7461526.3033-3033-length=150
+#      2 SRR7461526.3087-3087-length=150
+#      2 SRR7461526.3160-3160-length=150
+#      2 SRR7461526.3447-3447-length=150
+#     20 SRR7461526.3502-3502-length=150
+#      2 SRR7461526.3862-3862-length=150
+#      2 SRR7461526.4111-4111-length=150
+#     20 SRR7461526.4211-4211-length=150
+#      2 SRR7461526.4495-4495-length=150
+#     20 SRR7461526.4796-4796-length=150
+#      2 SRR7461526.4997-4997-length=150
+#      2 SRR7461526.786-786-length=150
+#      2 SRR7461526.876-876-length=150
+
+
+
+
+
+#      2 SRR7461526.1104-1104-length=150	#      2 SRR7461526.1104-1104-length=150    	
+#      2 SRR7461526.1189-1189-length=150	#      2 SRR7461526.1189-1189-length=150   	
+#      2 SRR7461526.1411-1411-length=150	#      2 SRR7461526.1411-1411-length=150   	
+#      2 SRR7461526.1630-1630-length=150	#      2 SRR7461526.1630-1630-length=150   	
+#      2 SRR7461526.1781-1781-length=150	#      2 SRR7461526.1781-1781-length=150   	
+#      2 SRR7461526.2169-2169-length=150	#      2 SRR7461526.2169-2169-length=150   	
+#      2 SRR7461526.2175-2175-length=150	#     20 SRR7461526.2175-2175-length=150   	
+#      2 SRR7461526.2180-2180-length=150	#      2 SRR7461526.2180-2180-length=150   	
+#      2 SRR7461526.2406-2406-length=150	#      4 SRR7461526.2406-2406-length=150   
+						#     20 SRR7461526.2821-2821-length=150
+						#     20 SRR7461526.2933-2933-length=150
+#      2 SRR7461526.3033-3033-length=150	#      4 SRR7461526.3033-3033-length=150   	
+#      2 SRR7461526.3087-3087-length=150	#      2 SRR7461526.3087-3087-length=150   	
+#      2 SRR7461526.3160-3160-length=150	#      2 SRR7461526.3160-3160-length=150   	
+#      2 SRR7461526.3447-3447-length=150	#      2 SRR7461526.3447-3447-length=150 
+						#     20 SRR7461526.3502-3502-length=150
+#      2 SRR7461526.3862-3862-length=150	#      2 SRR7461526.3862-3862-length=150   	
+#      2 SRR7461526.4111-4111-length=150	#      2 SRR7461526.4111-4111-length=150   	
+#      2 SRR7461526.4211-4211-length=150	#     20 SRR7461526.4211-4211-length=150   	
+#      2 SRR7461526.4495-4495-length=150	#      2 SRR7461526.4495-4495-length=150  
+						#     20 SRR7461526.4796-4796-length=150
+#      2 SRR7461526.4997-4997-length=150	#      2 SRR7461526.4997-4997-length=150   	
+#      2 SRR7461526.786-786-length=150  	#      2 SRR7461526.786-786-length=150 	
+#      2 SRR7461526.876-876-length=150  	#      2 SRR7461526.876-876-length=150 	
+```
+
+</details>
+ 
+
+<details><summary>test bismark multimap behaviour </summary>
+
+```bash
+bismark --ambig_bam --bowtie2 -p 4 /tmp test_data.fastq
+#Single-end alignments will be performed
+#=======================================
+#
+#Input file is in FastQ format
+#Writing a C -> T converted version of the input file test_data.fastq to test_data.fastq_C_to_T.fastq
+#
+#Created C -> T converted version of the FastQ file test_data.fastq (10000 sequences in total)
+#
+#Input file is test_data.fastq_C_to_T.fastq (FastQ)
+#
+#Now running 2 instances of Bowtie 2 against the bisulfite genome of /tmp/ with the specified options: -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals
+#
+#Now starting the Bowtie 2 aligner for CTreadCTgenome (reading in sequences from test_data.fastq_C_to_T.fastq with options -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --norc)
+#Using Bowtie 2 index: /tmp/Bisulfite_Genome/CT_conversion/BS_CT
+#
+#Found first alignment:	SRR020138.15024316_SALK_2029:7:100:1672:1790_length=86	4	*	0	0	*	*	0	0	TTTTTAGAAAGTTTATATGGAAATTAAGTTTTTTGTATATGTTTGTAAAG	BCB?).4'324&1;B###################################	YT:Z:UU
+#Now starting the Bowtie 2 aligner for CTreadGAgenome (reading in sequences from test_data.fastq_C_to_T.fastq with options -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --nofw)
+#Using Bowtie 2 index: /tmp/Bisulfite_Genome/GA_conversion/BS_GA
+#
+#Found first alignment:	SRR020138.15024316_SALK_2029:7:100:1672:1790_length=86	4	*	0	0	*	*	0	0	TTTTTAGAAAGTTTATATGGAAATTAAGTTTTTTGTATATGTTTGTAAAG	BCB?).4'324&1;B###################################	YT:Z:UU
+#Ambiguous BAM output: test_data_bismark_bt2.ambig.bam
+#
+#>>> Writing bisulfite mapping results to test_data_bismark_bt2.bam <<<
+#
+#
+#Reading in the sequence file test_data.fastq
+#10000 reads; of these:
+#  10000 (100.00%) were unpaired; of these:
+#    6631 (66.31%) aligned 0 times
+#    2497 (24.97%) aligned exactly 1 time
+#    872 (8.72%) aligned >1 times
+#33.69% overall alignment rate
+#10000 reads; of these:
+#  10000 (100.00%) were unpaired; of these:
+#    6607 (66.07%) aligned 0 times
+#    2487 (24.87%) aligned exactly 1 time
+#    906 (9.06%) aligned >1 times
+#33.93% overall alignment rate
+#Processed 10000 sequences in total
+#
+#
+#Successfully deleted the temporary file test_data.fastq_C_to_T.fastq
+#
+#Final Alignment report
+#======================
+#Sequences analysed in total:	10000
+#Number of alignments with a unique best hit from the different alignments:	4912
+#Mapping efficiency:	49.1%
+#
+#Sequences with no alignments under any condition:	4176
+#Sequences did not map uniquely:	912
+#Sequences which were discarded because genomic sequence could not be extracted:	0
+#
+#Number of sequences with unique best (first) alignment came from the bowtie output:
+#CT/CT:	2462	((converted) top strand)
+#CT/GA:	2450	((converted) bottom strand)
+#GA/CT:	0	(complementary to (converted) top strand)
+#GA/GA:	0	(complementary to (converted) bottom strand)
+#
+#Number of alignments to (merely theoretical) complementary strands being rejected in total:	0
+#
+#Final Cytosine Methylation Report
+#=================================
+#Total number of C's analysed:	40347
+#
+#Total methylated C's in CpG context:	1369
+#Total methylated C's in CHG context:	21
+#Total methylated C's in CHH context:	103
+#Total methylated C's in Unknown context:	0
+#
+#Total unmethylated C's in CpG context:	684
+#Total unmethylated C's in CHG context:	10053
+#Total unmethylated C's in CHH context:	28117
+#Total unmethylated C's in Unknown context:	1
+#
+#C methylated in CpG context:	66.7%
+#C methylated in CHG context:	0.2%
+#C methylated in CHH context:	0.4%
+#C methylated in Unknown context (CN or CHN):	0.0%
+#
+#
+#Bismark completed in 0d 0h 2m 55s
+#
+#====================
+#Bismark run complete
+#====================
+
+```
+In the output file, there are 4912 reads, which is what's being reported:
+```bash
+peek_file test_data_bismark_bt2.bam 99999999 | cut -f 1 | sort| uniq -c  | wc -l
+4912
+```
+
+However, the number of ambiguous reads are different:
+```bash
+peek_file test_data_bismark_bt2.ambig.bam 999999 | cut -f 1 | sort | wc -l
+831    
+> #Sequences did not map uniquely:	912
+```
+
+
+```bash
+cd /tmp/Bisulfite_Genome/CT_conversion 
+nohup bowtie2 -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --norc --no-head --no-unal /tmp/test_data.fastq -x BS_CT -S bowtiw2_se_default.sam &
+
+#10000 reads; of these:
+#  10000 (100.00%) were unpaired; of these:
+#    7101 (71.01%) aligned 0 times
+#    2250 (22.50%) aligned exactly 1 time
+#    649 (6.49%) aligned >1 times
+#28.99% overall alignment rate
+
+nohup bowtie2 -k 10 -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --norc --no-head --no-unal /tmp/test_data.fastq -x BS_CT -S bowtiw2_se_k10.sam &
+
+#10000 reads; of these:
+#  10000 (100.00%) were unpaired; of these:
+#    7094 (70.94%) aligned 0 times
+#    2254 (22.54%) aligned exactly 1 time
+#    652 (6.52%) aligned >1 times
+#29.06% overall alignment rate
+
+cd /tmp/Bisulfite_Genome/GA_conversion
+nohup bowtie2 -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --nofw --no-head --no-unal /tmp/test_data.fastq -x BS_GA -S bowtiw2_se_default.sam &
+
+#10000 reads; of these:
+#  10000 (100.00%) were unpaired; of these:
+#    7121 (71.21%) aligned 0 times
+#    2245 (22.45%) aligned exactly 1 time
+#    634 (6.34%) aligned >1 times
+#28.79% overall alignment rate
+
+nohup bowtie2 -k 10 -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --norc --no-head --no-unal /tmp/test_data.fastq -x BS_GA -S bowtiw2_se_k10.sam &
+
+```
+
+
+</details>
+
+
 - find out why PE alignment rate is so low in bsmap , check --unmapped reads
 - go ahead with bismark in Sargasso for a test case
 - go ahead with bsmap in Sargasso for a test case
