@@ -308,6 +308,27 @@ peek_file bowtiw2_pe_default.sam 9999 | cut -f 1 | sort| uniq -c
 
 <details><summary>test bismark multimap behaviour </summary>
 
+Conclusion: 
+There are two sources of ambigty, 
+1. the read has multi-map in any thread (each thread run's a bowtie2 instance against one converted genome.)
+2. the read has multi/single map from multiple threads
+In both cases, the read will be output to ambig file.
+
+Bowtie2 is always returning A best hit, which could be a random one from the best hits. bismark will take that hit. Thus, each hits end up in the ambig file is the best hit.
+
+Base on this， we can work out a preliminary strategy for separation:
+
+
+Rat |   | Mouse |   |  
+-- | -- | -- | -- | --
+ambig_mou | nomal_out | ambig_mou | nomal_out |  
+Read_1 |   | Read_1 |   | ingore
+Read_1 |   |   | Read_1 | keep only if mouse > rat
+  | Read_1 | Read_1 |   | keep the best of the two
+  | Read_1 |   | Read_1 | keep only if rat > mouse
+
+
+
 ```bash
 bismark --ambig_bam --bowtie2 -p 4 /tmp test_data.fastq
 #Single-end alignments will be performed
