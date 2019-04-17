@@ -466,7 +466,7 @@ nohup bowtie2 -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --nofw --no-
 nohup bowtie2 -k 10 -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --norc --no-head --no-unal /tmp/test_data.fastq -x BS_GA -S bowtiw2_se_k10.sam &
 
 ```
-
+![image](https://user-images.githubusercontent.com/3407502/56270828-f88d3f00-60ee-11e9-9c21-2f6ec8f12211.png)
 
 </details>
 
