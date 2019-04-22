@@ -321,13 +321,47 @@ Base on this， we can work out a preliminary strategy for separation:
 
 Rat |   | Mouse |   |  
 -- | -- | -- | -- | --
-ambig_mou | nomal_out | ambig_mou | nomal_out |  
+ambig_out | nomal_out | ambig_out | nomal_out |  
 Read_1 |   | Read_1 |   | ingore
 Read_1 |   |   | Read_1 | keep only if mouse > rat
   | Read_1 | Read_1 |   | keep the best of the two
   | Read_1 |   | Read_1 | keep only if rat > mouse
 
+In the nomal_out: (reads are chemical converted DNA reads)
+- NM is the edit distance, which is the number of different BP of the chemical-converted-read to the original-ref. This includes the number of mismatches and the number of C->T conversion.
+- XA/XB is the number of non-bisulfite mismatches and ignores potential insertions or deletions. 
 
+
+In the ambig_out:(reads are chemical converted+ software converted DNA reads)
+- XM is the number of mismatches in the alignment, which is the number of different BP of the chemical converted+ software converted DNA reads to the software-converted-ref. 
+
+```bash
+ref: CcTT
+Sref:TTTT
+
+B-READ: CTTT
+S-B-READ: TTTT
+
+nomal: 
+B-READ_vs_ref NM=1, XA=0
+
+ambig:
+S-B-READ_vs_Sref XM: 0
+```
+
+```bash
+ref: CcTT
+Sref:TTTT
+
+B-READ: CTAT
+S-B-READ: TTAT
+
+nomal: 
+B-READ_vs_ref NM=2, XA=1
+
+ambig:
+S-B-READ_vs_Sref XM: 1
+```
 
 ```bash
 bismark --ambig_bam --bowtie2 -p 4 /tmp test_data.fastq
