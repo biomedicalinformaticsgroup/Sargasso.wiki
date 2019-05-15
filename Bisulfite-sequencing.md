@@ -324,8 +324,8 @@ Rat |   | Mouse |   |  
 ambig_out | nomal_out | ambig_out | nomal_out |  
 Read_1 |   | Read_1 |   | ingore
 Read_1 |   |   | Read_1 | keep only if mouse > rat
-  | Read_1 | Read_1 |   | keep the best of the two
-  | Read_1 |   | Read_1 | keep only if rat > mouse
+  | Read_1 | | Read_1  | keep the best of the two
+  | Read_1 | Read_1  | | keep only if rat > mouse
 
 In the nomal_out: (reads are chemical converted DNA reads)
 - NM is the edit distance, which is the number of different BP of the chemical-converted-read to the original-ref. This includes the number of mismatches and the number of C->T conversion.
