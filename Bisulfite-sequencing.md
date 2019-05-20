@@ -508,3 +508,39 @@ nohup bowtie2 -k 10 -q --score-min L,0,-0.2 -p 4 --reorder --ignore-quals --norc
 - find out why PE alignment rate is so low in bsmap , check --unmapped reads
 - go ahead with bismark in Sargasso for a test case
 - go ahead with bsmap in Sargasso for a test case
+
+--- 
+I run test on two human data, using human/mouse/rat.
+
+![image](https://user-images.githubusercontent.com/3407502/58031218-e51f2a80-7b17-11e9-8a4f-56e91840b841.png)
+
+- It seems that the SE sample % drop was caused by mismatches.
+
+- I run a small test on a subset of the SE sample with best and conservative and this further confirm the big number of reject in human:
+```bash
+  - best
+2019-05-20 16:24:28 INFO: Starting species separation.
+2019-05-20 16:24:32 INFO: Species 1: wrote 1 filtered hits for 1 reads; 31 hits for 31 reads were rejected outright, and 18 hits for 18 reads were rejected as ambiguous.
+2019-05-20 16:24:32 INFO: Species 2: wrote 26712 filtered hits for 26712 reads; 6150 hits for 6150 reads were rejected outright, and 20 hits for 20 reads were rejected as ambiguous.
+2019-05-20 16:24:32 INFO: Species 3: wrote 1 filtered hits for 1 reads; 126 hits for 126 reads were rejected outright, and 21 hits for 21 reads were rejected as ambiguous.
+
+  - con
+2019-05-20 16:22:55 INFO: Starting species separation.
+2019-05-20 16:22:56 INFO: Species 1: wrote 1 filtered hits for 1 reads; 40 hits for 40 reads were rejected outright, and 9 hits for 9 reads were rejected as ambiguous.
+2019-05-20 16:22:56 INFO: Species 2: wrote 17977 filtered hits for 17977 reads; 14898 hits for 14898 reads were rejected outright, and 7 hits for 7 reads were rejected as ambiguous.
+2019-05-20 16:22:56 INFO: Species 3: wrote 1 filtered hits for 1 reads; 139 hits for 139 reads were rejected outright, and 8 hits for 8 reads were rejected as ambiguous.
+```
+
+- The (17) XA/XB-tag (non-bisulfite mismatches) for the SE human sample mapped read to human:
+```bash
+4275765 XA:Z:0
+2272887 XA:Z:1
+ 986773 XA:Z:2
+ 398091 XA:Z:3
+ 213112 XA:Z:4
+    536 XA:Z:5
+     78 XA:Z:6
+     30 XA:Z:7
+     10 XA:Z:8
+```
+So in conservative, we will throw away half of the reads strict away!
