@@ -543,4 +543,4 @@ I run test on two human data, using human/mouse/rat.
      30 XA:Z:7
      10 XA:Z:8
 ```
-So in conservative, we will throw away half of the reads strict away!
+So in conservative, we will throw away half of the reads strict away! This might due to the SE reads in this particular case, is not good quality, because the PE reads looks fine. I will try with another SE reads to see if I can repeat this behaviour. 
