@@ -12,3 +12,4 @@ Apart from the __bisulfite_human_2__, which is a single-end human sample, all th
 - 60% + for conservative
 - 90% + for best and others
 
+The rat samples are a little worse than the others, in turn of correctly assigned reads. Only 32% in conservative, 90% for others.
